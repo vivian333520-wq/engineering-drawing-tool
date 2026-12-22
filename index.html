@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暫定外觀模擬器 / Provisional Exterior Simulator</title>
+<style>
+:root{font-family:system-ui,-apple-system,'Noto Sans TC',sans-serif;color:#18283b;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}header{padding:23px 28px;background:#14253b;color:white}h1{font-size:23px;margin:0 0 7px}header p{margin:3px 0;font-size:13px;color:#d7e3f0}.layout{display:grid;grid-template-columns:minmax(310px,390px) minmax(400px,1fr);gap:18px;padding:20px;max-width:1450px;margin:auto}.panel{background:white;border:1px solid #dfe6ef;border-radius:12px;padding:20px;box-shadow:0 2px 12px #162b4410}h2{font-size:18px;margin:0 0 15px}.parameter{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;border-bottom:1px solid #edf0f5;padding:12px 0}.parameter label{font-size:14px;font-weight:650}.parameter small{display:block;color:#637388;font-weight:400;margin-top:4px}.value{display:flex;align-items:center;gap:5px}.value input{width:100%;min-width:0;border:1px solid #b8c7d8;border-radius:6px;padding:9px;font-size:15px;color:#18283b}.value input[readonly]{background:#f0f3f8;border-color:#e0e5ed}.value span{font-size:12px;color:#65758a}.formula{margin:13px 0 0;padding:11px;background:#f5f7fb;border-radius:8px;font-size:13px;line-height:1.6}.preview{display:flex;flex-direction:column;align-items:center}.preview svg{width:100%;height:auto;max-height:690px;display:block}.notice{font-size:13px;color:#627286;line-height:1.5}.warning{padding:12px;border-radius:7px;background:#fff0f0;color:#a61d27;font-weight:600;margin-top:14px;font-size:13px}.ok{padding:12px;border-radius:7px;background:#eef7f1;color:#23663a;margin-top:14px;font-size:13px}.svgtext{font:13px system-ui,sans-serif;fill:#33465c}.dim{stroke:#687c95;stroke-width:1;fill:none}.axis{stroke:#9caec0;stroke-dasharray:7 5;stroke-width:1}.shape{fill:#e6edf6;stroke:#1b3c60;stroke-width:1.6}.top-unknown{fill:#f7f8fa;stroke:#b4c0cc;stroke-width:1.2;stroke-dasharray:5 4}.svgtitle{font:600 15px system-ui,sans-serif;fill:#243c58}@media(max-width:850px){.layout{grid-template-columns:1fr;padding:12px}.panel{padding:15px}}
+.three-wrap{margin-top:20px;border-top:1px solid #dfe6ef;padding-top:18px}.three-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}.three-tools button{border:1px solid #aebfd3;background:#fff;color:#18334f;border-radius:7px;padding:8px 12px;cursor:pointer}.three-tools button:hover{background:#eaf2fb}#model3d{width:100%;height:460px;display:block;background:radial-gradient(ellipse at 50% 35%,#fff 0%,#e9f0f8 90%);border:1px solid #dce5f0;border-radius:10px;touch-action:auto;cursor:default}.three-caption{font-size:12px;line-height:1.6;color:#596c83;margin:9px 0 0}@media(max-width:650px){#model3d{height:380px}}
+</style>
+</head>
+<body>
+<header><h1>暫定外觀模擬器 / Provisional Exterior Simulator</h1><p>暫定外觀模擬器：用於檢查參數與比例，不能取代正式工程圖。</p><p>Provisional exterior simulator: for checking parameters and proportions, not a final engineering drawing.</p></header>
+<main class="layout">
+<section class="panel"><h2>參數控制 / Parameters</h2><div id="inputs"></div><div class="formula">高度檢核：P01 −（P02 + P05 + P06）<br><span id="formula"></span><br>調整 P01 時，僅連動 P05 燈桿長度，使正視圖總高包含底座；其他參數保持不變。若剩餘長度不大於零，保留原燈桿長度並顯示差異。</div><div id="status" aria-live="polite"></div><div class="formula"><strong>底座（d）已確認構造資料 / Confirmed base details</strong><br>下方凸起高度：5 mm<br>下方凸起直徑：Ø13 mm<br>凸起螺紋長度：10 mm<br>底座與燈桿連接方式：接合<br><small>螺紋直徑與規格暫時忽略。凸起與螺紋的相對位置及高度重疊關係待確認，暫不繪入預覽。</small></div></section>
+<section class="panel"><h2>外觀預覽 / Exterior Preview</h2><div class="preview"><svg id="drawing" viewBox="0 0 650 800" role="img" aria-label="正視圖與俯視圖狀態"></svg></div><p class="notice">P01 尺寸線由最上端至底座底面，標示確認值；若與預覽高度不同，以檢核資訊為準。正視圖使用統一毫米比例；P02 組合內部分段輪廓依手繪圖示意，未新增分段尺寸。底座（d）下方凸起與螺紋尚未繪製，因其相對位置及組裝重疊關係待確認。上方俯視外觀區已直接繪製底座（d）的三個同心圓；中央圓形的孔／凸起功能仍待確認。<br>Front view uses one uniform millimetre scale. Base (d) top-view circles are evidence-based; their functions remain unconfirmed.</p><div class="three-wrap"><h2>燈具整體｜單張立體圖</h2><div class="preview"><svg id="overallThirdAngle" viewBox="0 0 1100 790" style="width:100%;height:auto;max-height:none" aria-label="完整燈具固定視角立體外觀示意"></svg></div><p class="three-caption">單張固定角度立體外觀圖（等角示意），依保留的尺寸參數連動。第三角法屬三視圖投影規範，與單張立體圖不同；此處依需求改為單張立體示意。</p></div></section>
+<section class="panel" style="grid-column:1/-1"><h2>固定單元（a）｜P03 俯視圖與 A–A 剖面示意</h2><p class="notice">依照新提供的（a）固定單元圖面：俯視圖三個同心圓 Ø34.0、Ø31.3、Ø28.0 mm；側向剖面外輪廓總高度 P03 7.45 mm，底部凸緣高度 1.15 mm。Ø28.0 圓的孔洞／凹槽性質及內部剖面細節未由圖面確認，依最新手繪圖加入兩條隱藏線與中心線；隱藏線位置僅為示意，不推定內部結構。</p><div class="preview"><svg id="unitAViews" viewBox="0 0 900 370" role="img" aria-label="固定單元a俯視及A-A剖面尺寸示意" style="max-height:none;min-height:280px"></svg></div></section>
+</section>
+<section class="panel" style="grid-column:1/-1"><h2>燈頭（b）｜P04 俯視圖與立面圖</h2><p class="notice">依新提供的（b）燈頭圖面：俯視圖 Ø35.6、Ø27.5、Ø23.6 mm；立面圖標示 24.0、1.3、25.0、9.0 mm，以及 P04 總高度 60.8 mm。分段尺寸合計 59.3 mm，與總高度相差 1.5 mm；忠實保留，不自行調整。上部橫紋及下部曲線依參考圖作外觀示意，並非螺紋規格或精確曲面。</p><div class="preview"><svg id="headBTop" viewBox="0 0 1050 460" role="img" aria-label="燈頭b俯視外輪廓，直徑35.6毫米" style="max-height:none;min-height:260px"></svg></div></section>
+
+<section class="panel" style="grid-column:1/-1"><h2>燈桿（c）｜P05 俯視圖與立面圖</h2><p class="notice">依新提供的（c）燈柱圖面：俯視圖有 Ø12.9 與 Ø11.0 兩個同心圓；立面圖為帶橫向雙折斷線的直桿，依手繪圖加入上端圓弧凸緣與兩條隱藏線（凸緣尺寸及內部結構待確認），標示總高度 393 mm。P09 原確認值 Ø11 mm 保留，新增參考圖外圓 Ø12.9 mm 作獨立標示；兩圓對應的實際結構性質尚未確認，不推定為通孔或管壁。</p><div class="preview"><svg id="stemCViews" viewBox="0 0 1040 620" role="img" aria-label="燈桿c俯視圖與立面圖，直徑11毫米，高度393毫米" style="max-height:none;min-height:300px"></svg></div></section>
+<section class="panel" style="grid-column:1/-1"><h2>燈座（d）｜P06 俯視圖與立面圖</h2><p class="notice">已確認：P06 燈座厚度 20 mm、P10 底座外徑 Ø119.5 mm；俯視圖另有 Ø13.0、Ø11.5 mm 兩個同心圓。立面圖僅繪製底座的外部矩形輪廓，未確認的凸起與螺紋位置不繪入；原先記錄的凸起高度 5 mm、直徑 Ø13 mm、螺紋長度 10 mm 保留在參數說明中。俯視圖三個圓的結構功能待確認。</p><div class="preview"><svg id="baseDViews" viewBox="0 0 1040 490" role="img" aria-label="燈座d俯視圖三個同心圓與立面外輪廓" style="max-height:none;min-height:280px"></svg></div></section>
+</main>
+<script>
+'use strict';
+const fields=[
+ {id:'P01',name:'整體高度 / Overall height',value:480},
+ {id:'P02',name:'a+b組合高度 / Combined height',value:61},
+ {id:'P03',name:'固定單元（a）高度 / Unit (a) height',value:7.45},
+ {id:'P04',name:'燈頭（b）高度 / Head (b) height',value:60.8},
+ {id:'P05',name:'燈桿（c）高度 / Stem (c) height',value:393},
+ {id:'P06',name:'燈座（d）厚度 / Base (d) thickness',value:20},
+ {id:'P07',name:'固定單元（a）直徑 / Unit (a) diameter',value:34},
+ {id:'P08',name:'燈頭（b）直徑 / Head (b) diameter',value:35.6},
+ {id:'P09',name:'燈桿（c）直徑 / Stem diameter',value:11},
+ {id:'P10',name:'燈座（d）直徑 / Base diameter',value:119.5}
+];
+const inputs=document.getElementById('inputs');
+for(const f of fields){const key=f.key||f.id;const wrap=document.createElement('div');wrap.className='parameter';const label=document.createElement('label');label.htmlFor='v-'+key;label.textContent=f.id+' · '+f.name;const small=document.createElement('small');small.textContent='Confirmed / 已確認';label.append(small);const v=document.createElement('div');v.className='value';const input=document.createElement('input');input.id='v-'+key;input.type='number';input.step='any';input.min='0.01';input.value=f.value;input.addEventListener('input',()=>{if(key==='P01'){const get=id=>Number(document.getElementById('v-'+id).value);const remaining=get('P01')-get('P02')*(.47*get('P03')/7.45+.53*get('P04')/60.8)-get('P06');if(Number.isFinite(remaining)&&remaining>0)document.getElementById('v-P05').value=Number(remaining.toFixed(6));}render()});const unit=document.createElement('span');unit.textContent='mm';v.append(input,unit);wrap.append(label,v);inputs.append(wrap)}
+
+const svg=document.getElementById('drawing');const ns='http://www.w3.org/2000/svg';
+function add(tag,attrs={},content){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(content!==undefined)e.textContent=content;svg.append(e);return e}
+function line(x1,y1,x2,y2,cls='dim'){add('line',{x1,y1,x2,y2,class:cls})}
+function txt(x,y,s,cls='svgtext',extra={}){add('text',{x,y,class:cls,...extra},s)}
+function dimV(x,y1,y2,xref,label){line(xref,y1,x+7,y1);line(xref,y2,x+7,y2);line(x,y1,x,y2);line(x-4,y1+5,x,y1);line(x+4,y1+5,x,y1);line(x-4,y2-5,x,y2);line(x+4,y2-5,x,y2);txt(x-8,(y1+y2)/2,label,'svgtext',{transform:`rotate(-90 ${x-8} ${(y1+y2)/2})`,'text-anchor':'middle'})}
+function dimH(x1,x2,y,yref,label){line(x1,yref,x1,y+6);line(x2,yref,x2,y+6);line(x1,y,x2,y);line(x1+5,y-4,x1,y);line(x1+5,y+4,x1,y);line(x2-5,y-4,x2,y);line(x2-5,y+4,x2,y);txt((x1+x2)/2,y-8,label,'svgtext',{'text-anchor':'middle'})}
+function render(){
+const vals={};
+for(const f of fields) vals[f.id]=Number(document.getElementById('v-'+f.id).value);
+const {P01:H,P02:head,P03:aHeight,P04:bHeight,P05:stem,P06:baseH,P07:aD,P08:bD,P09:stemD,P10:baseD}=vals;
+const delta=H-(head+stem+baseH);
+document.getElementById('formula').textContent=`${H} − (${head} + ${stem} + ${baseH}) = ${Number(delta.toFixed(3))} mm`;
+const status=document.getElementById('status');
+const valid=Object.values(vals).every(v=>Number.isFinite(v)&&v>0);
+const warnings=[];
+if(Math.abs(delta)>1e-8) warnings.push(`P01 與 P02+P05+P06 相差 ${Number(Math.abs(delta).toFixed(3))} mm`);
+if(Math.abs(aHeight+bHeight-head)>1e-8) warnings.push(`P03+P04 與 P02 相差 ${Number(Math.abs(aHeight+bHeight-head).toFixed(3))} mm`);
+if(Math.abs(bHeight-59.3)>1e-8) warnings.push(`P04 與燈頭立面分段合計 59.3 mm 相差 ${Number(Math.abs(bHeight-59.3).toFixed(3))} mm`);
+status.className=!valid||warnings.length?'warning':'ok';
+status.textContent=!valid?'尺寸無效：各項尺寸須大於 0。':warnings.length?'待核對（不自動修改）：'+warnings.join('；'):'目前檢核項目一致';
+svg.replaceChildren();
+drawUnitA();
+drawHeadBTop();
+drawStemC();
+drawBaseD();
+renderThirdAngle(vals);
+txt(325,27,'俯視外觀 / Top View','svgtitle',{'text-anchor':'middle'});
+const topCx=268,topCy=137,topScale=1.62;
+const outerR=baseD*topScale/2,midR=13*topScale/2,innerR=11.5*topScale/2;
+line(topCx-outerR-16,topCy,topCx+outerR+16,topCy,'axis');
+line(topCx,topCy-outerR-16,topCx,topCy+outerR+16,'axis');
+for(const r of [outerR,midR,innerR])add('circle',{cx:topCx,cy:topCy,r,fill:'none',stroke:'#1b3c60','stroke-width':r===outerR?1.8:1.35});
+function topLabel(x1,y1,x2,y2,label){add('line',{x1,y1,x2,y2,stroke:'#52657a','stroke-width':0.8});txt(x2+7,y2+4,label,'svgtext')}
+topLabel(topCx+outerR*.7,topCy-outerR*.7,402,60,`P10 Ø${baseD} mm`);
+topLabel(topCx+midR*.95,topCy-midR*.31,402,126,'Ø13.0 mm');
+topLabel(topCx+innerR*.95,topCy+innerR*.31,402,171,'Ø11.5 mm');
+txt(268,255,'（d）底座俯視圖 / Base top view','svgtext',{'text-anchor':'middle'});
+txt(325,293,'正視外觀 / Front View','svgtitle',{'text-anchor':'middle'});
+if(!valid){txt(325,360,'資料不足 / Invalid dimensions','svgtext',{'text-anchor':'middle'});return}
+const top=321,scale=395/480;
+const visibleA=head*.47*(aHeight/7.45), visibleB=head*.53*(bHeight/60.8);
+const visibleHead=visibleA+visibleB;
+const drawnH=visibleHead+stem+baseH;
+const cx=325,y0=top;
+const y1=y0+visibleHead*scale,y2=y1+stem*scale,y3=y2+baseH*scale;
+const sw=stemD*scale/2,bw=baseD*scale/2;
+// Independent visible heights; P02 is the baseline assembly scale.
+const split=visibleA/visibleHead;
+const hh=visibleHead*scale, ar=aD*scale/2, br=bD*scale/2;
+const Y=t=>y0+hh*(t<=.47?t/.47*split:split+(t-.47)/.53*(1-split));
+const A=t=>cx+ar*t, B=t=>cx+br*t;
+const hw=Math.max(ar,br);
+const left=Math.min(0,cx-Math.max(hw,bw,sw)-175),right=Math.max(650,cx+Math.max(hw,bw,sw)+180);
+const end=Math.max(800,y3+85);
+svg.setAttribute('viewBox',`${left} 0 ${right-left} ${end}`);
+svg.style.maxHeight='none';
+// Draw the entire head (b) first, then overlay the independent fixed unit (a).
+const upperFactor=.66;
+const U=t=>B(t*upperFactor);
+const fy=Y(.47), ft=fy-Math.min(hh*.025,visibleA*scale*.12);
+add('path',{class:'shape','stroke-linejoin':'round',d:`M ${U(-1)} ${Y(0)} H ${U(1)} V ${ft} H ${B(.97)} Q ${B(1)} ${(ft+fy)/2} ${B(.97)} ${fy} H ${U(1)} C ${U(1)} ${Y(.72)} ${B(.61)} ${Y(.94)} ${B(.40)} ${Y(.99)} Q ${cx} ${Y(1.01)} ${B(-.40)} ${Y(.99)} C ${B(-.61)} ${Y(.94)} ${U(-1)} ${Y(.72)} ${U(-1)} ${fy} H ${B(-.97)} Q ${B(-1)} ${(ft+fy)/2} ${B(-.97)} ${ft} H ${U(-1)} Z`});
+for(let i=1;i<=9;i++){const yy=Y(0)+(ft-Y(0))*i/10;add('line',{x1:U(-1),x2:U(1),y1:yy,y2:yy,stroke:'#58718a','stroke-width':.55});}
+add('path',{class:'shape','stroke-linejoin':'round',d:`M ${A(-.81)} ${Y(.24)} H ${A(.81)} V ${Y(.39)} H ${A(.93)} V ${Y(.44)} H ${A(1)} V ${Y(.47)} H ${A(-1)} V ${Y(.44)} H ${A(-.93)} V ${Y(.39)} H ${A(-.81)} Z`});
+for(const [t,w] of [[.39,.93],[.44,1]]) add('line',{x1:A(-w),y1:Y(t),x2:A(w),y2:Y(t),stroke:'#1b3c60','stroke-width':.8});
+add('rect',{x:B(-1),y:ft,width:2*br,height:fy-ft,rx:Math.min(1,(fy-ft)/2),class:'shape'});
+// Hidden portions of the head are shown only where covered by the fixed unit.
+for(const sign of [-1,1]) for(const [lo,hi,w] of [[.24,.39,.81],[.39,.44,.93],[.44,.47,1]]){
+ if(Math.abs(U(sign)-cx)<ar*w) add('line',{x1:U(sign),y1:Y(lo),x2:U(sign),y2:Y(hi),stroke:'#52657a','stroke-width':.7,'stroke-dasharray':'2 2'});
+}
+add('rect',{x:cx-sw,y:y1,width:2*sw,height:stem*scale,class:'shape'});
+const collar=Math.min(stem*scale*.2,head*scale*.065);
+add('path',{class:'shape',d:`M ${B(-.43)} ${y1} Q ${B(-.49)} ${y1+collar*.7} ${cx-sw} ${y1+collar} H ${cx+sw} Q ${B(.49)} ${y1+collar*.7} ${B(.43)} ${y1} Z`});
+add('rect',{x:cx-bw,y:y2,width:2*bw,height:baseH*scale,class:'shape'});
+line(cx,y0-18,cx,y3+18,'axis');
+const dx=Math.min(154,cx-Math.max(hw,bw,sw)-35);
+dimV(dx-64,y0,y3,cx-Math.max(hw,bw),`P01 ${H} mm（確認值）`);
+dimV(dx,y0,y1,cx-hw,`組合預覽 ${Number(visibleHead.toFixed(2))} mm`);
+dimV(dx,y1,y2,cx-sw,`P05 ${stem} mm`);
+dimV(dx,y2,y3,cx-bw,`P06 ${baseH} mm`);
+dimH(cx-bw,cx+bw,y3+35,y3,`P10 Ø ${baseD} mm`);
+const lx=Math.max(455,cx+Math.max(hw,bw,sw)+20);
+txt(lx,y0+8,`P07 Ø ${aD} mm`);
+txt(lx,y0+24,`P08 Ø ${bD} mm`);
+txt(lx,(y1+y2)/2,`P09 Ø ${stemD} mm`);
+txt(325,end-31,`P01 確認值：${H} mm；含底座預覽高度：${Number(drawnH.toFixed(2))} mm`,'svgtext',{'text-anchor':'middle'});
+txt(325,end-10,'P03/P04 獨立調整；修改 P01 時連動 P05 燈桿長度','svgtext',{'text-anchor':'middle'});
+}
+// 離線可用的 Canvas 立體比例示意（不依賴外部 3D 函式庫）
+
+
+
+function drawBaseD(){
+ const root=document.getElementById('baseDViews');if(!root)return;
+ root.replaceChildren();
+ const D=Number(document.getElementById('v-P10').value);
+ const H=Number(document.getElementById('v-P06').value);
+ const ns='http://www.w3.org/2000/svg';
+ const el=(tag,attrs={},content)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(content!==undefined)e.textContent=content;root.append(e);return e};
+ const line=(x1,y1,x2,y2,attrs={})=>el('line',{x1,y1,x2,y2,stroke:'#344d67','stroke-width':1.5,...attrs});
+ const text=(x,y,value,anchor='middle',size=18)=>el('text',{x,y,'text-anchor':anchor,'font-size':size,'font-family':'system-ui,sans-serif',fill:'#243c58'},value);
+ text(255,40,'（d）燈座｜俯視圖','middle',23);
+ text(770,40,'（d）燈座｜立面圖','middle',23);
+ if(!(D>0&&H>0)){text(520,235,'請輸入有效的 P06、P10 尺寸');return}
+ const cx=230,cy=242,r=145;
+ line(cx-r-28,cy,cx+r+28,cy,{stroke:'#91a4b6','stroke-dasharray':'8 6'});
+ line(cx,cy-r-28,cx,cy+r+28,{stroke:'#91a4b6','stroke-dasharray':'8 6'});
+ for(const [rad,w] of [[r,2.5],[r*13/D,2],[r*11.5/D,1.7]])
+   el('circle',{cx,cy,r:rad,fill:'none',stroke:'#233e5b','stroke-width':w});
+ line(cx+r*.7,cy-r*.714,401,92);text(410,97,`P10 Ø${D} mm`,'start',17);
+ line(cx+13*r/D,cy,401,206);text(410,211,'Ø13.0 mm','start',17);
+ line(cx+11.5*r/D,cy+7,401,265);text(410,270,'Ø11.5 mm','start',17);
+ text(cx,434,'三圓共心，中心線為製圖輔助線','middle',14);
+ const scale=Math.min(2.35,275/D), w=D*scale, h=Math.max(10,H*scale);
+ const x=760-w/2,y=244-h/2;
+ el('rect',{x,y,width:w,height:h,fill:'#edf3fa',stroke:'#243c58','stroke-width':2.5});
+ line(760,y-38,760,y+h+38,{stroke:'#a2b2c3','stroke-dasharray':'7 6'});
+ const dy=y+h+48;
+ line(x,y+h,x,dy+8,{stroke:'#8b9bab'});line(x+w,y+h,x+w,dy+8,{stroke:'#8b9bab'});
+ line(x,dy,x+w,dy);line(x+8,dy-5,x,dy);line(x+8,dy+5,x,dy);
+ line(x+w-8,dy-5,x+w,dy);line(x+w-8,dy+5,x+w,dy);
+ text(760,dy-10,`P10 Ø${D} mm`);
+ const dx=x+w+42;
+ line(x+w,y,dx+10,y,{stroke:'#8b9bab'});line(x+w,y+h,dx+10,y+h,{stroke:'#8b9bab'});
+ line(dx,y,dx,y+h);line(dx-5,y+6,dx,y);line(dx+5,y+6,dx,y);
+ line(dx-5,y+h-6,dx,y+h);line(dx+5,y+h-6,dx,y+h);
+ text(dx+14,y+h/2+6,`P06 ${H} mm`,'start',17);
+ text(765,415,'立面僅示外形；底部凸起及螺紋位置未確認','middle',14);
+}
+
+function drawStemC(){
+ const root=document.getElementById('stemCViews');if(!root)return;
+ root.replaceChildren();
+ const inner=Number(document.getElementById('v-P09').value),h=Number(document.getElementById('v-P05').value);
+ const outer=12.9;
+ const n='http://www.w3.org/2000/svg';
+ function el(tag,a={},content){const x=document.createElementNS(n,tag);for(const [k,v] of Object.entries(a))x.setAttribute(k,String(v));if(content!==undefined)x.textContent=content;root.append(x);return x}
+ function L(x1,y1,x2,y2,attr={}){return el('line',{x1,y1,x2,y2,stroke:'#344d67','stroke-width':1.7,...attr})}
+ function T(x,y,t,anchor='middle',size=18){return el('text',{x,y,'text-anchor':anchor,'font-size':size,'font-family':'system-ui,sans-serif',fill:'#263e59'},t)}
+ T(250,45,'燈桿（c）俯視圖','middle',23);T(735,45,'燈桿（c）立面圖','middle',23);
+ if(!(inner>0&&h>0)){T(520,320,'請輸入有效的 P05、P09 尺寸');return}
+ const cx=225,cy=288,r=100,ir=r*inner/outer;
+ L(cx-r-36,cy,cx+r+36,cy,{stroke:'#879caf','stroke-dasharray':'9 7'});
+ L(cx,cy-r-36,cx,cy+r+36,{stroke:'#879caf','stroke-dasharray':'9 7'});
+ el('circle',{cx,cy,r,fill:'none',stroke:'#233d59','stroke-width':2.6});
+ el('circle',{cx,cy,r:ir,fill:'none',stroke:'#233d59','stroke-width':2.4});
+ L(cx+r*.75,cy-r*.661,372,154);T(385,159,'Ø12.9 mm','start',18);
+ L(cx+ir*.76,cy-ir*.65,372,214);T(385,219,`P09 Ø${inner} mm`,'start',18);
+ T(cx,450,'雙同心圓；內外圓結構性質待確認','middle',15);
+ // 橫向雙折斷線，非實際彎折
+ const x=733,top=94,bottom=530,half=48,upperBreak=345,lowerBreak=365;
+ const left=x-half,right=x+half,hidden=half*inner/outer;
+ const edge={stroke:'#233d59','stroke-width':2.3};
+ el('path',{d:`M ${left} ${upperBreak} V ${top+18} Q ${left-17} ${top+12} ${left-12} ${top+5} Q ${x} ${top-5} ${right+12} ${top+5} Q ${right+17} ${top+12} ${right} ${top+18} V ${upperBreak}`,fill:'none',...edge});
+ L(left,lowerBreak,left,bottom,edge); L(right,lowerBreak,right,bottom,edge);
+ for(const xx of [x-hidden,x+hidden]){
+ L(xx,top+3,xx,upperBreak,{stroke:'#344d67','stroke-dasharray':'8 6'});
+ L(xx,lowerBreak,xx,bottom,{stroke:'#344d67','stroke-dasharray':'8 6'});
+ }
+ L(left,bottom,x-hidden,bottom,edge); L(x+hidden,bottom,right,bottom,edge);
+ for(const y of [upperBreak,lowerBreak]) el('path',{d:`M ${left-24} ${y} H ${x-20} L ${x-8} ${y-20} L ${x+12} ${y+20} L ${x+24} ${y} H ${right+24}`,fill:'none',stroke:'#233d59','stroke-width':1.8});
+ const dx=870;
+ L(right+12,top,dx+12,top,{stroke:'#8293a6'});
+ L(right,bottom,dx+12,bottom,{stroke:'#8293a6'});
+ L(dx,top,dx,bottom);
+ L(dx-6,top+10,dx,top);L(dx+6,top+10,dx,top);
+ L(dx-6,bottom-10,dx,bottom);L(dx+6,bottom-10,dx,bottom);
+ T(dx+19,(top+bottom)/2,`P05 ${h} mm`,'start',19);
+ T(740,580,'中段折斷為製圖省略符號，非燈桿實際形狀','middle',15);
+}
+function drawHeadBTop(){
+ const root=document.getElementById('headBTop');if(!root)return;
+ root.replaceChildren();
+ const diameter=Number(document.getElementById('v-P08').value);
+ const height=Number(document.getElementById('v-P04').value);
+ const ns='http://www.w3.org/2000/svg';
+ const node=(tag,attrs={},content)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(content!==undefined)e.textContent=content;root.append(e);return e};
+ const text=(x,y,t,anchor='middle',size=17)=>node('text',{x,y,'text-anchor':anchor,'font-size':size,'font-family':'system-ui,sans-serif',fill:'#243c58'},t);
+ const ln=(x1,y1,x2,y2,attrs={})=>node('line',{x1,y1,x2,y2,stroke:'#344d67','stroke-width':1.35,...attrs});
+ const dim=(x,y1,y2,label,refx)=>{ln(refx,y1,x+7,y1,{stroke:'#8393a6'});ln(refx,y2,x+7,y2,{stroke:'#8393a6'});ln(x,y1,x,y2);ln(x-5,y1+7,x,y1);ln(x+5,y1+7,x,y1);ln(x-5,y2-7,x,y2);ln(x+5,y2-7,x,y2);text(x+9,(y1+y2)/2+5,label,'start',16)};
+ text(245,35,'（b）燈頭｜俯視圖', 'middle',21);
+ text(760,35,'（b）燈頭｜立面圖', 'middle',21);
+ if(!(diameter>0&&height>0)){text(525,240,'請輸入有效的 P04 與 P08 尺寸');return}
+ // 俯視：參考圖的三個同心圓，外徑依 P08 更新
+ const cx=215,cy=228,r=112;
+ ln(cx-r-35,cy,cx+r+35,cy,{'stroke-dasharray':'8 6',stroke:'#96a7ba'});
+ ln(cx,cy-r-35,cx,cy+r+35,{'stroke-dasharray':'8 6',stroke:'#96a7ba'});
+ for(const [rad,w] of [[r,2.6],[r*27.5/diameter,2],[r*23.6/diameter,2]]){
+  node('circle',{cx,cy,r:rad,fill:'none',stroke:'#213b56','stroke-width':w});
+ }
+ const leaders=[{r:r,y:108,label:`Ø${diameter}`},{r:r*27.5/diameter,y:155,label:'Ø27.5'},{r:r*23.6/diameter,y:202,label:'Ø23.6'}];
+ for(const v of leaders){const ex=cx+v.r*.75,ey=cy-v.r*Math.sqrt(1-.75**2);ln(ex,ey,365,v.y);text(376,v.y+5,v.label,'start',17)}
+ text(245,407,'中心線與三個同心圓依參考圖繪製','middle',14);
+ // 最新手繪外觀，非精確比例
+  const mid=756, half=128*diameter/35.6, left=mid-half*.66,right=mid+half*.66;
+  const top=83,bottom=top+324*height/60.8,flangeTop=top+(bottom-top)*.48,flangeBot=top+(bottom-top)*.51,neckBottom=top+(bottom-top)*.84;
+  const bodyLeft=mid-half,bodyRight=mid+half, X=t=>mid+half*t, Y=t=>top+(bottom-top)*t;
+  root.setAttribute('viewBox',`0 0 ${Math.max(1050,bodyRight+175)} ${Math.max(460,bottom+65)}`);
+  node('path',{d:`M ${left} ${top} H ${right} V ${flangeTop} H ${X(.97)} Q ${X(1.03)} ${Y(.495)} ${X(.97)} ${flangeBot} H ${right} C ${right} ${Y(.73)} ${X(.61)} ${Y(.94)} ${X(.40)} ${Y(.99)} Q ${mid} ${Y(1.01)} ${X(-.40)} ${Y(.99)} C ${X(-.61)} ${Y(.94)} ${left} ${Y(.73)} ${left} ${flangeBot} H ${X(-.97)} Q ${X(-1.03)} ${Y(.495)} ${X(-.97)} ${flangeTop} H ${left} Z`,fill:'#f2f6fb',stroke:'#243c58','stroke-width':2.6,'stroke-linejoin':'round'});
+  for(let i=1;i<=9;i++){const y=top+(flangeTop-top)*i/10;ln(left,y,right,y,{stroke:'#58718a','stroke-width':1.5});}
+  ln(left,flangeTop,right,flangeTop,{stroke:'#243c58','stroke-width':1.8});
+  ln(left,flangeBot,right,flangeBot,{stroke:'#243c58','stroke-width':1.8});
+ ln(mid,top-16,mid,bottom+12,{'stroke-dasharray':'7 6',stroke:'#b2bdc9','stroke-width':1});
+ // 立面分段尺寸：為清晰展示，按參考圖分別標註，不用它們推導總高
+ dim(Math.max(897,bodyRight+15),top,flangeTop,'24.0',right);
+ dim(Math.max(897,bodyRight+15),flangeTop,flangeBot,'1.3',bodyRight);
+ dim(Math.max(897,bodyRight+15),flangeBot,neckBottom,'25.0',right);
+ dim(Math.max(897,bodyRight+15),neckBottom,bottom,'9.0',mid+40);
+ dim(Math.max(1015,bodyRight+130),top,bottom,`${height}`,right);
+ text(766,bottom+36,`P04 總高度 ${height} mm`, 'middle',15);
+ text(525,bottom+50,'注意：24.0 + 1.3 + 25.0 + 9.0 = 59.3 mm，與總高 60.8 mm 相差 1.5 mm', 'middle',14);
+}
+
+function drawUnitA(){
+const svgA=document.getElementById('unitAViews');if(!svgA)return;
+const d=Number(document.getElementById('v-P07').value),h=Number(document.getElementById('v-P03').value);
+svgA.replaceChildren();const ns='http://www.w3.org/2000/svg';
+const el=(tag,attrs={},parent=svgA)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e};
+const text=(x,y,t,size=16,anchor='middle')=>{const e=el('text',{x,y,'font-size':size,'text-anchor':anchor,fill:'#263c55','font-family':'system-ui,sans-serif'});e.textContent=t;return e};
+const line=(x1,y1,x2,y2,attrs={})=>el('line',{x1,y1,x2,y2,stroke:'#52657a','stroke-width':1.25,...attrs});
+text(218,31,'（a）固定單元｜俯視圖',18);text(665,31,'（a）固定單元｜A–A 中空示意',18);
+if(!(d>0&&h>0)){text(450,190,'請輸入有效尺寸');return}
+const cx=206,cy=176,r=104,sc=r/(d/2);
+// 依參考圖三同心圓，僅以外徑 P07 作為可調整尺度；Ø31.3、Ø28 為圖面固定標示
+line(cx-r-25,cy,cx+r+25,cy,{stroke:'#9ca9b8','stroke-dasharray':'9 5'});
+line(cx,cy-r-24,cx,cy+r+24,{stroke:'#9ca9b8','stroke-dasharray':'9 5'});
+for(const dia of [d,31.3,28]) el('circle',{cx,cy,r:dia*sc/2,fill:'none',stroke:'#1b3c60','stroke-width':2});
+const leaders=[{dia:d,ang:-0.25,y:84},{dia:31.3,ang:-0.7,y:117},{dia:28,ang:0.3,y:150}];
+leaders.forEach(o=>{const rr=o.dia*sc/2,x=cx+rr*Math.cos(o.ang),y=cy+rr*Math.sin(o.ang);line(x,y,346,o.y);text(351,o.y-5,`Ø${o.dia.toFixed(o.dia===d?1:1)} mm`,14,'start')});
+text(cx,327,'三圓共心；中央 Ø28 暫作中空開口示意',13);
+// 側面輪廓：總高 7.45；底部凸緣高 1.15；凸緣 Ø34，主體 Ø31.3
+const bx=540,by=245,bw=235,scale=bw/d;
+const flangeH=Math.min(h,1.15)*scale,bodyH=Math.max(0,h-1.15)*scale,bodyW=31.3*scale,bodyX=bx+(bw-bodyW)/2;
+const flangeY=by-flangeH,topY=flangeY-bodyH;
+const mid=bx+bw/2;
+// 中空已確認；開口暫以原俯視 Ø28 示意，貫通與否待核對。
+const hole=Math.min(28*scale,bodyW*.98,bw*.98)/2;
+const defs=el('defs');const pat=el('pattern',{id:'aHatch',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+el('rect',{width:6,height:6,fill:'#f0f5fb'},pat);el('path',{d:'M 0 0 V 6',stroke:'#52657a','stroke-width':1},pat);
+el('rect',{x:mid-hole,y:topY,width:2*hole,height:by-topY,fill:'url(#aHatch)'});
+el('path',{d:`M ${bodyX} ${flangeY} V ${topY} H ${bodyX+bodyW} V ${flangeY}`,fill:'none',stroke:'#1b3c60','stroke-width':2});
+el('rect',{x:bx,y:flangeY,width:bw,height:flangeH,fill:'none',stroke:'#1b3c60','stroke-width':2});
+for(const x of [mid-hole,mid+hole]) line(x,topY,x,by,{stroke:'#1b3c60','stroke-dasharray':'7 5'});
+line(mid,topY-35,mid,by+45,{stroke:'#52657a','stroke-dasharray':'14 5 3 5'});
+line(bx+bw+38,topY,bx+bw+38,by);line(bx+bw+6,topY,bx+bw+49,topY);line(bx+bw+6,by,bx+bw+49,by);
+text(bx+bw+53,(topY+by)/2+5,`P03 ${h} mm`,14,'start');
+const dimX=bx-28;line(dimX,flangeY,dimX,by);line(dimX-9,flangeY,bodyX,flangeY);line(dimX-9,by,bx,by);text(dimX-10,flangeY+12,'1.15',13,'end');
+text(bx+bw/2,by+30,`底部 Ø${d} mm`,14);text(bx+bw/2,topY-12,'上部 Ø31.3 mm',14);
+text(450,354,'斜線代表中空（依手繪圖，非標準剖面線）；Ø28 與貫通狀態待核對',13);
+}
+
+function renderThirdAngle(v){
+ const svg=document.getElementById('overallThirdAngle');if(!svg)return;svg.replaceChildren();
+ const ns='http://www.w3.org/2000/svg';
+ const el=(tag,a={},t)=>{const e=document.createElementNS(ns,tag);for(const [k,val] of Object.entries(a))e.setAttribute(k,String(val));if(t!==undefined)e.textContent=t;svg.append(e);return e};
+ const txt=(x,y,t,size=17)=>el('text',{x,y,'text-anchor':'middle','font-family':'system-ui,sans-serif','font-size':size,fill:'#253c55'},t);
+ if(Object.values(v).some(n=>!Number.isFinite(n)||n<=0)){txt(550,300,'請輸入有效尺寸');return}
+ const sum=v.P02+v.P05+v.P06;
+ const scale=Math.min(1.23,545/Math.max(sum,v.P01),230/v.P10);
+ const cx=540,top=87,ryRatio=.32;
+ // Cylinders use elliptical caps and a shaded side surface to communicate a fixed 3D viewpoint.
+ function cylinder(y,h,d,front,topFill,stroke='#27405b'){
+   const r=d*scale/2,ry=Math.max(3,r*ryRatio),height=h*scale;
+   const yb=y+height;
+   el('path',{d:`M ${cx-r} ${y} L ${cx-r} ${yb} A ${r} ${ry} 0 0 0 ${cx+r} ${yb} L ${cx+r} ${y} Z`,fill:front,stroke,'stroke-width':2});
+   el('ellipse',{cx,cy:y,rx:r,ry,fill:topFill,stroke,'stroke-width':2});
+   el('path',{d:`M ${cx-r} ${yb} A ${r} ${ry} 0 0 0 ${cx+r} ${yb}`,fill:'none',stroke,'stroke-width':2});
+   el('path',{d:`M ${cx+r*.25} ${y+2} L ${cx+r*.25} ${yb-1}`,stroke:'#fff','stroke-opacity':'.32','stroke-width':Math.max(2,r*.22)});
+ }
+ // stack head, rod, base with independently confirmed P02 P05 P06 lengths
+ const headH=v.P02*scale,stemH=v.P05*scale;
+ const yHead=top,yStem=top+headH,yBase=yStem+stemH;
+ // base first, then rod and head: layering gives a complete single-object isometric rendering
+ cylinder(yBase,v.P06,v.P10,'#a8bfd4','#e2ecf5');
+ cylinder(yStem,v.P05,v.P09,'#7d9bb8','#d3e3f0');
+ cylinder(yHead,v.P02,v.P08,'#8faec8','#dceaf6');
+ // narrow lower part of the head is intentionally not invented from unknown assembly overlap
+ txt(550,40,'燈具整體｜固定角度立體外觀示意',23);
+ const by=yBase+v.P06*scale;
+ txt(550,by+65,`P01 整體高度 ${v.P01} mm｜外形分段合計 ${sum} mm`,18);
+ txt(550,by+94,`高度差異 ${Number((v.P01-sum).toFixed(3))} mm（保留待核對）`,16);
+ txt(550,by+122,'單張立體示意圖｜非正式工程製圖；未推定內部結構',15);
+}
+render();
+</script></body></html>
